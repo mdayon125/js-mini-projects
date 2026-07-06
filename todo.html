@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>To-Do List</title>
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: Arial, sans-serif;
+        background: #f4f6f9;
+      }
+
+      .home-btn {
+        display: inline-block;
+        position: sticky;
+        top: 20px;
+        margin: 20px;
+        padding: 10px 20px;
+        background: #007bff;
+        color: white;
+        text-decoration: none;
+        border-radius: 8px;
+      }
+
+      .home-btn:hover {
+        background: #0056b3;
+      }
+
+      .container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        margin-top: 40px;
+        gap: 20px;
+      }
+
+      h1 {
+        font-size: 40px;
+      }
+
+      .input-area {
+        display: flex;
+        gap: 10px;
+      }
+
+      #taskInput {
+        width: 350px;
+        padding: 10px;
+        font-size: 18px;
+        border: 2px solid #333;
+        border-radius: 8px;
+      }
+
+      #addBtn {
+        padding: 10px 20px;
+        font-size: 16px;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        background: green;
+        color: white;
+      }
+
+      #addBtn:hover {
+        opacity: 0.9;
+      }
+
+      ul {
+        list-style: none;
+        width: 700px;
+      }
+
+      li {
+        background: white;
+        border: 2px solid #333;
+        border-radius: 10px;
+        padding: 15px;
+        margin-bottom: 15px;
+      }
+
+      .topRow {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .leftSection {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      /* Hide checkbox */
+      input[type="checkbox"] {
+        display: none;
+      }
+
+      /* Label as button */
+      label {
+        padding: 8px 15px;
+        background: #28a745;
+        color: white;
+        border-radius: 8px;
+        cursor: pointer;
+        user-select: none;
+        transition: 0.3s;
+      }
+
+      label:hover {
+        background: #218838;
+      }
+
+      /* Completed button */
+      .completedLabel {
+        background: #6c757d;
+      }
+
+      .completedLabel:hover {
+        background: #5a6268;
+      }
+
+      .taskText {
+        margin-top: 12px;
+        text-align: center;
+        font-size: 18px;
+        white-space: normal;
+        word-wrap: break-word;
+        overflow-wrap: break-word;
+        word-break: break-word;
+      }
+
+      .completed {
+        text-decoration: line-through;
+        color: gray;
+      }
+
+      .deleteBtn {
+        padding: 8px 18px;
+        border: none;
+        border-radius: 8px;
+        background: red;
+        color: white;
+        cursor: pointer;
+      }
+
+      .deleteBtn:hover {
+        opacity: 0.9;
+      }
+    </style>
+  </head>
+
+  <body>
+    <a href="index.html" class="home-btn">Home</a>
+
+    <div class="container">
+      <h1>To-Do List</h1>
+
+      <div class="input-area">
+        <input type="text" id="taskInput" placeholder="Enter a task" />
+        <button id="addBtn">Add</button>
+      </div>
+
+      <ul id="taskList"></ul>
+    </div>
+
+    <script>
+      let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
+
+      const taskInput = document.getElementById("taskInput");
+      const taskList = document.getElementById("taskList");
+      const addBtn = document.getElementById("addBtn");
+
+      function saveTasks() {
+        localStorage.setItem("tasks", JSON.stringify(tasks));
+      }
+
+      function displayTasks() {
+        taskList.innerHTML = "";
+
+        tasks.forEach((task, index) => {
+          const li = document.createElement("li");
+
+          const topRow = document.createElement("div");
+          topRow.className = "topRow";
+
+          const leftSection = document.createElement("div");
+          leftSection.className = "leftSection";
+
+          const checkbox = document.createElement("input");
+          checkbox.type = "checkbox";
+          checkbox.checked = task.completed;
+          checkbox.id = "task" + index;
+
+          const label = document.createElement("label");
+          label.htmlFor = checkbox.id;
+
+          if (task.completed) {
+            label.textContent = "Uncheck";
+            label.classList.add("completedLabel");
+          } else {
+            label.textContent = "Mark as Done";
+          }
+
+          const deleteBtn = document.createElement("button");
+          deleteBtn.textContent = "Delete";
+          deleteBtn.className = "deleteBtn";
+
+          const taskText = document.createElement("div");
+          taskText.className = "taskText";
+          taskText.textContent = task.text;
+
+          if (task.completed) {
+            taskText.classList.add("completed");
+          }
+
+          checkbox.addEventListener("change", function () {
+            task.completed = checkbox.checked;
+
+            saveTasks();
+            displayTasks();
+          });
+
+          deleteBtn.addEventListener("click", function () {
+            tasks.splice(index, 1);
+
+            saveTasks();
+            displayTasks();
+          });
+
+          leftSection.appendChild(checkbox);
+          leftSection.appendChild(label);
+
+          topRow.appendChild(leftSection);
+          topRow.appendChild(deleteBtn);
+
+          li.appendChild(topRow);
+          li.appendChild(taskText);
+
+          taskList.appendChild(li);
+        });
+      }
+
+      addBtn.addEventListener("click", function () {
+        const text = taskInput.value.trim();
+
+        if (text === "") {
+          alert("Please enter a task.");
+          return;
+        }
+
+        tasks.push({
+          text: text,
+          completed: false,
+        });
+
+        saveTasks();
+        displayTasks();
+
+        taskInput.value = "";
+      });
+
+      taskInput.addEventListener("keypress", function (e) {
+        if (e.key === "Enter") {
+          addBtn.click();
+        }
+      });
+
+      displayTasks();
+    </script>
+  </body>
+</html>

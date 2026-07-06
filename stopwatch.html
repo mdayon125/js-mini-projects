@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Stopwatch</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: Arial, sans-serif;
+        background: #f4f6f9;
+      }
+
+      .home-btn {
+        display: inline-block;
+        position: sticky;
+        top: 20px;
+        margin: 20px;
+        padding: 10px 20px;
+        background: #007bff;
+        color: white;
+        text-decoration: none;
+        border-radius: 8px;
+      }
+
+      .home-btn:hover {
+        background: #0056b3;
+      }
+
+      .container {
+        height: calc(100vh - 70px);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 25px;
+      }
+
+      h1 {
+        font-size: 40px;
+      }
+
+      #display {
+        font-size: 60px;
+        font-weight: bold;
+        width: 180px;
+        text-align: center;
+        padding: 20px;
+        border: 3px solid #333;
+        border-radius: 10px;
+        background: white;
+      }
+
+      .buttons {
+        display: flex;
+        gap: 15px;
+      }
+
+      button {
+        padding: 12px 25px;
+        font-size: 18px;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        color: white;
+      }
+
+      #start {
+        background: green;
+      }
+
+      #stop {
+        background: red;
+      }
+
+      #reset {
+        background: orange;
+      }
+
+      button:hover {
+        opacity: 0.9;
+      }
+    </style>
+  </head>
+  <body>
+    <a href="index.html" class="home-btn">Home</a>
+
+    <div class="container">
+      <h1>Stopwatch</h1>
+
+      <div id="display">0</div>
+
+      <div class="buttons">
+        <button id="start">Start</button>
+        <button id="stop">Stop</button>
+        <button id="reset">Reset</button>
+      </div>
+    </div>
+  </body>
+  <script>
+    let time = 0;
+    let timer = null;
+
+    const display = document.getElementById("display");
+
+    document.getElementById("start").addEventListener("click", startTimer);
+    document.getElementById("stop").addEventListener("click", stopTimer);
+    document.getElementById("reset").addEventListener("click", resetTimer);
+
+    function startTimer() {
+      if (timer !== null || time >= 30) {
+        return;
+      }
+
+      timer = setInterval(() => {
+        time += 3;
+
+        if (time >= 30) {
+          time = 30;
+          display.textContent = time;
+          stopTimer();
+          return;
+        }
+
+        display.textContent = time;
+      }, 1000);
+    }
+
+    function stopTimer() {
+      clearInterval(timer);
+      timer = null;
+    }
+
+    function resetTimer() {
+      stopTimer();
+      time = 0;
+      display.textContent = time;
+    }
+  </script>
+</html>

@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fortune Generator</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6f9;
+}
+
+.home-btn {
+    display: inline-block;
+    margin: 20px;
+    padding: 10px 20px;
+    background: #007BFF;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+}
+
+.home-btn:hover {
+    background: #0056b3;
+}
+
+.container {
+    height: calc(100vh - 70px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+    
+}
+
+h1 {
+    font-size: 40px;
+}
+
+#fortuneBox {
+    width: 500px;
+    min-height: 150px;
+    padding: 20px;
+    background: white;
+    border: 3px solid #333;
+    border-radius: 10px;
+    font-size: 24px;
+    font-family: Georgia, serif;
+    color: #222;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.buttons {
+    display: flex;
+    gap: 15px;
+}
+
+button {
+    padding: 12px 25px;
+    font-size: 18px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    color: white;
+}
+
+button:nth-child(1) {
+    background: #007BFF;
+}
+
+button:nth-child(2) {
+    background: #FF9800;
+}
+
+button:nth-child(3) {
+    background:   #28A745;
+}
+
+button:nth-child(4) {
+    background: #d16a72;
+}
+
+button:hover {
+    opacity: 0.9;
+}
+
+footer {
+    text-align: center;
+    padding: 15px;
+    background: #222;
+    color: white;
+}
+</style>
+
+</head>
+<body>
+
+<a href="index.html" class="home-btn">Home</a>
+
+<div class="container">
+    <h1>Fortune Generator</h1>
+
+    <div id="fortuneBox">
+        <p id="fortuneText"> </p>
+    </div>
+
+    <div class="buttons">
+        <button onclick="changeStyle(0)">Style 1</button>
+        <button onclick="changeStyle(1)">Style 2</button>
+        <button onclick="changeStyle(2)">Style 3</button>
+        <button onclick="changeStyle(3)">Style 4</button>
+    </div>
+
+</div>
+
+
+<script>
+
+// Fortune messages
+const fortunes = [
+    "Today is your lucky day!",
+    "Believe in yourself and great things will happen.",
+    "A pleasant surprise is waiting for you.",
+    "Success comes to those who work hard.",
+    "Every challenge is an opportunity to grow.",
+    "Happiness begins with gratitude.",
+    "Someone appreciates you more than you know.",
+    "Good news will come your way soon.",
+    "Your kindness will return to you.",
+    "A new adventure is just around the corner."
+];
+
+
+const randomIndex = Math.floor(Math.random() * fortunes.length);
+
+document.getElementById("fortuneText").textContent = fortunes[randomIndex];
+
+const styles = [
+    {
+        color:"#ffffff",
+        background:"#007BFF",
+        border:"#003366",
+        fontSize:"24px",
+        fontFamily:"Georgia"
+    },
+    {
+        color:"#222222",
+        background:"#FFD966",
+        border:"#FF9900",
+        fontSize:"23px",
+        fontFamily:"Verdana"
+    },
+    {
+        color:"#020ffa",
+        background:"#79ea93",
+        border:"#145A32",
+        fontSize:"26px",
+        fontFamily:"Courier New"
+    },
+    {
+        color:"purple",
+        background:"#F8D7DA",
+        border:"#C82333",
+        fontSize:"25px",
+        fontFamily:"Tahoma"
+    }
+];
+
+function changeStyle(index){
+
+    const box = document.getElementById("fortuneBox");
+
+    box.style.color = styles[index].color;
+    box.style.backgroundColor = styles[index].background;
+    box.style.borderColor = styles[index].border;
+    box.style.fontSize = styles[index].fontSize;
+    box.style.fontFamily = styles[index].fontFamily;
+
+    console.log("Style Changed:", index);
+}
+
+</script>
+
+</body>
+</html>
